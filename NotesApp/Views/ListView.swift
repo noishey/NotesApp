@@ -1,0 +1,34 @@
+//
+//  ListView.swift
+//  NotesApp
+//
+//  Created by Arjun Shenoy on 09/12/25.
+//
+
+import SwiftUI
+
+struct ListView: View {
+    @State var items: [String] = [
+        "This is the first item",
+        "This is the second",
+        "Third item"
+    ]
+    
+    var body: some View {
+        List {
+            ForEach(items, id: \.self) { item in
+                ListRowView(title: item)
+            }
+        }
+        .listStyle(PlainListStyle())
+        .navigationTitle("Notes🗒️")
+        .navigationBarItems(leading: EditButton(),
+                            trailing: NavigationLink("Add", destination: AddView()))
+    }
+}
+
+#Preview {
+    NavigationView(){
+        ListView()
+    }
+}
