@@ -5,7 +5,7 @@
 //  Created by Arjun Shenoy on 09/12/25.
 //
 
-import SwiftUI
+internal import SwiftUI
 
 struct ListRowView: View {
     let item: ItemModel

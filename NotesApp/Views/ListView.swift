@@ -5,21 +5,33 @@
 //  Created by Arjun Shenoy on 09/12/25.
 //
 
-import SwiftUI
+internal import SwiftUI
 
 struct ListView: View {
-    @State var items: [ItemModel] = [
-        ItemModel(title: "First", isCompleted: true),
-        ItemModel(title: "Second", isCompleted: false)
-    ]
+    @EnvironmentObject var listViewModel: ListViewModel
     
     var body: some View {
-        List {
-            ForEach(items) { item in
-                ListRowView(item: item)
+        ZStack{
+            if listViewModel.items.isEmpty{
+                NoItemsView()
+                    .transition(AnyTransition.opacity.animation(.easeIn))
+            }
+            else{
+                List {
+                    ForEach(listViewModel.items) { item in
+                        ListRowView(item: item)
+                            .onTapGesture {
+                                withAnimation(.linear){
+                                    listViewModel.updateItem(item: item)
+                                }
+                            }
+                    }
+                    .onDelete(perform: listViewModel.deleteItem)
+                    .onMove(perform: listViewModel.moveItem)
+                }
+                .listStyle(PlainListStyle())
             }
         }
-        .listStyle(PlainListStyle())
         .navigationTitle("Notes🗒️")
         .navigationBarItems(leading: EditButton(),
                             trailing: NavigationLink("Add", destination: AddView()))
@@ -30,4 +42,5 @@ struct ListView: View {
     NavigationView(){
         ListView()
     }
+    .environmentObject(ListViewModel())
 }
